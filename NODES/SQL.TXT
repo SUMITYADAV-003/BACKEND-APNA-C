@@ -1,0 +1,342 @@
+WHAT IS A DATABASE ?
+- IT IS A COLLECTION OF A DATA IN A FORMAT THAT CAN BE EASILY ACCESSED.
+
+WHY DATABASE ?
+ * CAN STORE LARGE DATA
+ * FEATURES LIKE SECURITY, SCALABILITY ETC.
+ * EASIER TO INSERT, UPDATE OR DELETE DATA
+
+
+SQL VS NOSQL
+----------------------
+SQL 
+---
+RELATIONAL DATABASE(DATA STORE IN TABLES)
+EX - MYSQL,ORACAL,POSTGRESQL ETC.
+
+NOSQL
+-------
+NON RELATIONAL DATABASE(DATA STORED IN DOCUMENT/KEY - VAL/GRAPHS ETC)
+EX - MONGODB, CASSANDRA,NEO4J ETC.
+
+
+SQL (STRUCTURED QUERY LANGUAGE)
+* SQL IS A PROGRAMMING LANGUAGE USED TO INTERACT WITH RELATIONAL DATABASE
+
+OUR 1ST DATABASE
+-------------------
+CREATE DATABASE db_name;
+DROP database db_name;
+USE DB_NAME;
+
+OUR 1ST TABLE
+----------------
+CREATE TABLE TABLE_NAME(
+    COLUMN_NAME1 DATATYPE CONSTRAINST,
+    COLUMN_NAME2 DATATYPE CONSTRAINST,
+    COLUMN_NAME3 DATATYPE CONSTRAINST;
+
+)
+
+DATABASE QUERIES
+---------------------
+CREATE DATABASE DB_NAME;
+CREATE DATABASE IF NOT EXISTS DB_NAME;
+
+DROP DATABASE DB_NAME;
+DROP DATABASE IF EXISTS DB_NAME;
+
+SHOW DATABASE;
+SHOW TABLES;
+
+TABLE QUERIES
+------------------
+* CREATE
+* INSERT
+* UPDATE
+* ALTER
+* TRUNCATE
+* DELETE
+
+DATA TYPE
+
+
+
+
+Constraints
+--------------------
+Rules for data in the table
+
+
+NOT NULL : columns cannot have a null value
+UNIQUE   : all values in column are different
+DEFAULT  : sets the default value Of a column
+CHECK    : it can limit the values allowed in a column
+
+salary INT DEFAULT 25000
+constraint age_check check (age >= 18 and city "bihar")
+
+
+Constraints
+------------------
+
+PRIMARY KEY :  makes a column unique & not null but used only for one
+example :-
+CREATE TABLE temp (
+id int not null,
+PRIMARY KEY (id)
+);
+
+
+
+FOREIGN KEY :  prevent actions that would destroy links between tables
+
+Example:-
+ CREATE TABLE temp (
+cust_id int,
+FOREIGN KEY (cust_id) references customer(id)
+ );
+
+
+What are Keys?
+----------------------
+ * Keys are special columns in the table
+
+Primary Key
+---------------------
+ * It is a column (or set of columns) in a table that uniquely identifies each row. (a unique id)
+   There is only 1 PK & it should be NOT null.
+
+
+Foreign Key
+---------------------
+*  A foreign key is a column (or set of columns) in a table that refers to the primary key in another table.
+   FKs can have duplicate & null values.
+   There can be multiple FKs.
+
+Table Queries
+--------------
+Insert into TABLE_NAME(
+colname 1 , colname2);
+VALUES
+(coll_vl, c012_ VI),
+(coil _ v2, c012_ v2);
+
+
+Example :- how to insert data your table
+ insert into user1(id,name,email,following,followers,age)
+ value
+ (1,"sumit","sumitkumaryadav@gmail.com", 500, 5, 20),
+ (2,"amit","Amityadav@gmail.com", 500, 10, 20),
+ (3,"sumit","mithun@gmail.com", 500, 5, 20);
+
+ Select Command
+ --------------------
+Selects & Show data from the DB
+
+
+Syntax
+------
+SELECT coll, c012 FROM table _ name;
+
+Syntax (to show all)
+---------------------------
+SELECT * FROM table_name;
+
+Where Clause
+-----------------
+To define some conditions
+
+SELECT coli, c012 FROM table_name
+WHERE conditions;
+Example
+-------------
+SELECT M_LITTER , AGE,NAME FROM COW_TABLE
+WHERE AGE > 17 AND M_LITTER > 17;
+
+
+Where Clause
+-----------------
+Operators
+-----------------
+*  Arithmetic Operators : +(addition) , -(subtraction), * (multiplication), /(division),
+
+*  Comparison Operators : = (equal to), != (not equal to), > ,
+
+*  Logical  Operators : AND, OR , NOT, IN, BETWEEN, ALL, LIKE, ANY
+
+*  Bitwise Operators : & (Bitwise AND), I (Bitwise OR)
+
+Where Clause
+--------------------
+Frequently used Operators
+
+* AND (to check for both conditions to be true)
+ 
+* OR (to check for one of the conditions to be true.)
+ 
+* BETWEEN (selects for a given range)
+ 
+* IN (matches any value in the list)
+ 
+* NOT (to negate the given condition)
+
+Limit Clause
+----------------
+Sets an upper limit on number of (tuples) rows to be returned
+example
+-----------
+SELECT coli, c012 FROM table_name
+LIMIT number;
+
+Order by Clause
+--------------------
+To sort in ascending (ASC) or descending order (DESC)
+
+example
+------------
+SELECT coli, c012 FROM table_name
+ORDER BY col_name(s) ASC;
+
+Aggregate Functions
+------------------------
+Aggregate functions perform a calculation on a set of values, and return a single value.
+
+• COUNT()
+• max()
+• MIN()
+• SUM()
+• AVG()
+Example :
+SELECT max(marks)
+FROM student;
+
+example
+------
+select sum(salary)
+from employees;
+
+Group by Clause
+--------------------------
+Groups rows that have the same values into summary rows.
+It collects data from multiple records and groups the result by one or more column.
+
+Example
+------------
+SELECT coil, col2
+FROM table _ name
+GROUP BY col_name(s);
+
+* Generally we use group by with some aggregation function.
+
+Example
+-------------
+select age, count(id)
+from employees
+group by(age);
+
+
+Having Clause
+---------------
+Similar to Where i.e. applies some condition on rows.
+But it is used when we want to apply any condition after grouping.
+
+
+SELECT coli, col2
+FROM table_ name
+GROUP BY col_ name(s)
+HAVING condition;
+
+example
+----------
+select age,count(id)
+from employees
+group by age
+having age > 21;
+
+
+• WHERE is for the table, HAVING is for a group
+• Grouping is necessary for HAVING
+
+General Order
+--------------
+
+SELECT column(s)
+FROM table_name
+WHERE condition
+GROUP BY column(s)
+HAVING condition
+ORDER BY column(s) ASC;
+
+
+Table Queries
+-------------
+Update (to update existing rows)
+
+
+UPDATE table _ name
+
+SET coli = vall, cli2 = va12
+WHERE condition;
+
+example:-
+update employees
+set salary = 800
+where age  = 22;
+
+set sql_safe_updates = 0;
+
+select * from employees;
+
+
+Table Queries
+----------------
+Delete (to delete existing rows)
+DELETE FROM
+table_ name
+WHERE condition;
+
+example :
+delete from employees
+where age = 21;
+
+select * from employees;
+
+
+Table Queries
+------------------
+Alter (to change the schema)
+
+ADD Column
+-----------
+ALTER TABLE table_name
+ADD COLUMN column_name datatype constraint;
+
+DROP Column
+-----------
+ALTER TABLE table_ name
+DROP COLUMN column_ name;
+
+RENAME Table
+-----------
+ALTER TABLE table-name
+RENAME TO new_ table_ name;
+
+
+Table Queries
+-------------------
+
+Alter (to change the schema)
+CHANGE Column (rename)
+
+ALTER TABLE table_name
+CHANGE COLUMN old_name new_ name new _ datatYPE pe new_constraint;
+
+MODIFY Column (modify datatype/ constraint)
+ALTER TABLE table _ name
+MODIFY col_ name new_datatype new _ constraint;
+
+Table Queries
+-----------
+Truncate (to delete table's data)
+TRUNCATE TABLE table _ name ,

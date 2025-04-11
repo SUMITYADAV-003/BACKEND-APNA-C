@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>show all Data </title>
+    <link rel="stylesheet" href="/CSSALLFILE/styal.css">
+</head>
+<body>
+    <h3>All chats!</h3>
+    <form action="/chats/new" method="get">
+        <button type="submit">Add new chat</button>
+    </form>
+
+    <% for(let ch of chats) {  %> 
+        <div class="chat">
+            <p>From: <%= ch.from %> </p>
+            <div class="msg"><p>Messages: <%= ch.msg %></p>
+                <form action="/chats/<%= ch._id %>/edite" method="get" class="btn">
+                    <button type="submit">Edit</button>
+                </form><br>
+
+                <form action="/chats/<%= ch._id %>?_method=DELETE" method="POST">
+                    <button type="submit"> Delete btn</button>
+                </form>
+
+                <form action="/chats/<%= ch._id %>" method="get">
+                    <button type="submit"> show btn</button>
+                </form>
+            </div>
+            <p>Received by: <%= ch.to %></p>
+            <hr>
+            <br><br>
+            <p>Time: <%= ch.created_at.toString().split(" ") [4]%> </p> 
+            <p> Date :<%= ch.created_at.toString().split(" ").slice(0,4).join("-") %></p> 
+    
+        </div>
+    
+    <% } %>
+    
+</body>
+</html>
+

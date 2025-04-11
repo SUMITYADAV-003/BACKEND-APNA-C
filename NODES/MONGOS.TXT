@@ -1,0 +1,359 @@
+
+Collections
+---------------
+Document : Mongo stores data in form of documents (BSON docs)
+Collection : MongoDB stores documents in collections.
+
+
+INSERT in DB
+---------------------------
+insertOne
+----------------------
+db. collection. insertOne ( )   Inserts a single document into a collection
+
+show collections // to see the all the collection;
+
+db.student.insert0ne( { name: "adam", marks: 79 ) ) // create a collection
+db.student.find( )  // to see a student collection;
+
+note
+--------
+If a collection does not exist, MongoDB creates the
+collection when you first store data for that collection.
+
+INSERT in DB
+----------------
+insertMany (array of documents)
+// how to insertMany data in document 
+db.student.insertMany( [ { name: "bob", marks: 65 }, { name: "eve", city: "Delhi"} ]I);
+
+
+* db. collection. insertMany()    Inserts multiple documents into a collection.
+
+FIND IN DB
+-------------
+db.collection.find() //  returns everything
+
+for specific queries
+--------------
+db.collection.find({key: value}); // (curror reference to original)
+db.collection.findone({key:value}); // // it return actual document;
+
+
+Query Selectors
+-----------------------
+
+Comparison
+For comparison of different BSON type values, see the specified BSON comparison
+order.
+
+
+   Name                                      Description                      
+*  $ eq            -------->                 Matches values that are equal to a specified value.
+*  $ gt            -------->                 Matches values that are greater than a specified value.
+*  $ gte           -------->                 Matches values that are greater than or equal to a specified value
+*  $in             -------->                 Matches any of the values specified in an array
+*  $lt 	           -------->                 Matches values that are less than a specified value.
+*  lte             -------->                 Matches values that are less than or equal to a specified value.
+*  $ne             -------->                 Matches all values that are not equal to a specified value
+*  $nin            -------->                 Matches none of the values specified in an array.
+
+ FIND in DB
+ ------------
+Query Operators
+Q. Find students where marks > 75
+ -  db. student. find( {marks: {$gt: 75}} )
+
+Q. Find students who live in Delhi or Mumbai
+ - db. student. find( {city: {Sin: ["Delhi","Mumbai"]}} )
+
+Q. Find students who scored > 75 or live in Delhi
+ - db. student. find( {$or: [ {marks: {$gt: 75}},
+{city: "delthi"}]});
+
+
+LOGICAL
+--------------
+  NAME            Description
+* $and    -->     Joins query clauses with a logical AND returns all documents that match the conditions of both clauses.
+* $not    -->     Inverts the effect of a query predicate and returns documents that do not match the query predicate.
+* $nor    -->     Joins query clauses with a logical NOR returns all documents that fail to match both clauses.
+* $or     -->     Joins query clauses with a logical OR returns all documents that match the conditions of either clause
+
+UPDATEO IN DB
+-----------------
+*  updateOne
+ ----------------
+
+* db.collection.updateOne()  
+ - updates of most a singal document that match a specific filter even though multiple documents may match the specific filter.
+
+db.collection.updateOne(<filter>,<update>,<options>)
+example :-
+ db.collection.updateOne({name: "sumit"}, {$set: {marks:100}});
+
+db.collection.updateMany()  -  update all document that match a specified filter.
+
+* db.collection.updateMany(  {name: "sumit"}, {set: {marks:89}}  );
+
+UPDATE IN DB
+------------
+*  update Operators
+1 $addFields
+2 $set
+3 $project
+4 $unset
+5 replaceRoot
+6 replaceWith
+*  db.collection.replaceOne() -  Replaces at most a single document that match a specified filter even though multiple document may the specified filter.  
+example :-
+SUMIT> db.student.replaceOne( {name: "sumit"},  {name: "sumityadav", marks:"80", age:45,
+ email: "sumir@gmail.com" }  );
+
+
+NESTING
+-------------
+EXAMPLE: 
+SUMIT> db.student.insertOne(  { name: "sumit", performances: {marks:88, grade: "A++"}   }   )
+
+* how to find it.
+SUMIT> db.student.find(  { "performances.marks": 88})
+
+DELETE
+-------------
+
+delete0ne
+----------
+db.collection.deleteOne( <filter> , coptions> )
+
+
+deleteMany
+-------------
+db.collection.deleteMany( <filter> , <options> )
+db.dropDatabase( )
+EXAMPLE:- SUMIT> db.student.deleteMany( { age : {$lt : 25} })
+
+// delete all data in your Database
+ - db.student.deleteMany({});
+
+// how to delete your database
+ - db.dropDatabase();
+
+
+-----------------------------------------------------------------------------------------
+ 
+ Mongoose
+ -----------------
+ -  A library that creates a connection between MongoDB & Node.js JavaScript Runtime
+    Environment
+    
+It is an ODM (Object Data Modeling) Library.
+
+Schema
+--------------
+Schema defines the shape of the documents within that collection.
+
+EXAMPLE:-
+-----------
+const userShema = new mongoose.Schema({
+    name: String,
+    email: String,
+    age: Number,
+});
+
+Models
+------------------------
+Model in mongoose is a class with which we construct documents.
+const User = mongoose. model ("User" ,userSchema) ;
+
+
+
+
+
+INSERT
+-------
+
+Inserting One
+------------------
+EXAMPLE:-
+const user2 = new User({
+    name: "amit",
+    emil: "amit@gmail.com",
+    age: 21,
+});
+
+user2.save(); // to save in db.
+
+INSERT
+-------------
+ 
+ INSERT MULTIPLE
+
+ EXAMPLE:-  
+ ----------
+User.insertMany([
+    {name: "tony", email:"tony@gmail.com", age: 32},
+    {name: "spiderman", email:"sapidretony@gmail.com", age: 21},
+    {name: "yadav elvic", email:"elvicyadav@gmail.com", age: 28},
+]).then((res) => {
+    console.log(res);
+    
+})
+.catch((err) => {
+    console.log(err);
+    
+});
+
+
+Note
+-----
+Mongoose uses Operation Buffering
+
+Mongoose lets you start using your models immediately, without
+waiting for mongoose to establish a connection to MongoDB.
+
+
+FIND
+-------
+Model.find() //returns a Query Object (thennable)
+
+* MOngoose Queries are not promises. But they have a .then()
+
+User.find().then((data) => {
+  console.log("data");
+});
+
+User.findOne({age: {$gte: 47}}).then((data) => {
+  console.log("data");
+
+
+});
+
+User.findById("67aaf46de3a4d4b74b00c0a5")
+.then((res) => {
+    console.log("res");
+  
+});
+
+UPDATE
+--------
+Model.updateOne() 
+EXAMPLE:-
+User.updateOne({ name: "Sumit"}, {age: 24}).then((res) => {
+  console.log(res);
+});
+
+Model.updateMany()
+EXAMPLE:-
+---------
+User.updateMany({age: {$gt : 45}}, {age: 23})
+.then((res) => {
+  console.log(res);
+});
+
+User.updateMany({name: "elvic"}, {age: 40})
+.then((res) => {
+  console.log(res);
+})
+.catch((err) => {
+  console.log(err);
+});
+
+DELETE
+-------
+Model.deleteOne() //returns count
+EXAMPLE:-
+User.deleteOne({name: "sumit"})
+.then((res) => {
+  console.log(res);
+})
+
+Model.deleteMany() //returns count
+User.deleteMany({age: {$gt:40}})
+.then((res) => {
+  console.log(res);
+});
+
+example:-
+User.findOneAndDelete({age: {$gt : 5}}).then((res) => {
+    console.log(res);
+    
+});
+
+Model. findOneAndDelete( )
+user.findOneAndDelete("67aaf46de3a4d4b74b00c0a6")
+.then((res) => {
+  console.log(res);
+})
+
+Schema Validations
+----------------------
+Basically, Rules for Schema
+
+-  const BookSchema = new mongoose.Schema({
+    tital : {
+        type: String,
+        required: true,
+
+    },
+    author : {
+        type: String,
+    },
+    Price : {
+        type: Number,
+    },
+});
+
+const Book = mongoose.model("Book", BookSchema);
+
+Schema Validations
+------------------------
+SchemaType Options
+
+EXAMPLE:-
+const BookSchema = new mongoose.Schema({
+    tital : {
+        type: String,
+        required: true,
+        maxLength: 20,
+
+    },
+    author : {
+        type: String,
+    },
+    Price : {
+        type: Number,
+        min: 1,
+    },
+    discount: {
+        default: 0,
+        type: Number,
+    },
+    category: {
+        enum: ["fiction", "non-fiction"]
+    }
+});
+
+
+Schema Validations
+-------------------
+with UPDATE
+
+EXAMPLE:-
+ Price : {
+        type: Number,
+        min: [1,  "Price is too low for amazon selling:"],
+    },
+  
+Book.findByIdAndUpdate('67ab5661cb2ce8d98367ef8d', {Price: -100},{runValidators: true})
+.then((res) =>{
+    console.log(res);
+    
+})
+.catch((err) => {
+    console.log(err.errors.Price.properties.message);
+    
+})
+
+MONGOOSE WITH EXPRESS
+--------------------------------

@@ -1,0 +1,26 @@
+.chat {
+    background-color: aliceblue;
+    padding: 20px;
+    border-radius: 16px;
+    display: inline-block;
+}
+
+body {
+    margin-left: 20px;
+}
+.msg{
+    background-color: lightblue;
+    color: white;
+    padding: 5px 15px;
+}
+
+ .btn button{
+    border-radius: 10px;
+    width: 3rem;
+    background: rgb(50, 50, 248);
+    display: inline-block;
+    color: white;
+    border: none;
+    padding: 5px 5px;
+
+}

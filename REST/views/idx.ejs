@@ -1,0 +1,22 @@
+<%- include("include/home") %>
+<link rel="stylesheet" href="/styalsheet/styal.css">
+<body>
+    <h1>Quora post</h1>
+    <% for(post of posts){ %>
+        <div class="post">
+            <h3 class="user">UserName @<%= post.username %></h3>
+            <h3>UserConstent @<%= post.content %></h3>
+            <br>
+            <a href="http://localhost:8080/posts/<%= post.id %>">see in Detail</a>
+            <a href="http://localhost:8080/posts/<%= post.id %>/edit">edit</a>
+        </div>
+    <% } %>    
+    <br>
+    <br>
+    <a href="http://localhost:8080/posts/new">Create a new post</a>
+    
+</body>
+</html>
+
+
+

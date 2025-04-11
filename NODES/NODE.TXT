@@ -1,0 +1,317 @@
+NODE.JS
+---------------
+WHAT IS NODE.JS
+- NODEJS IS JAVASCRIPTE RUNTIME ENVIRONMENT
+- IT IS UESD FOR SERVER SIDE PROGRAMMING
+
+* NODEJS IS NOT A LANGUAGE , ITS LIBRARY OR FRAMEWORK.
+
+NODE REPL
+---------
+.HELP GIVE US COMMANDS
+
+FULL FORM OF REPL 
+R = READ
+E = EVALUATE
+P = PRINT
+L =LOOP
+
+PROCESS
+--------------------
+PROCESS - THSI OBJECT PROVIDE INFORMATION ABOUT , AND CONTROL OVER, THE CURRENT NODE.JS PROCESS.
+PROCESS.ARGV - RETURNS AN ARRYA CONTAINING THE COMMAND-LINE ARGUMENTS PASSED WHEN THE NODE.JS PROCESS WAS LAUNCHED
+
+MODULE.EXPORTS
+-------------------
+
+REQUIRE() A BUILT-IN FUNCTION TO INCLUDE EXTERNAL MODULES THAT EXIST IN SEPARATE FILES.
+MODULE.EXPORTS - THIS IS A SPECIAL OBJECT
+
+NPM(NODE PACKAGE MANAGER)
+- NPM IS THE STANDARD PACKAGE MANAGER FOR NODE.JS
+- IT IS LIBRARY OF PACKAGES. 
+- IT IS COOMAND LINE TOOL .
+
+INSTALLING PACKAGE
+--------------------
+- GO TO GOOGLE AND SEARCH NPMJS.COMMAND
+COMMAND IS  => NPM INSTALL PACKEGENAME
+COMMAND IS  => NPM I PACKEGENAME
+
+NODE_MODULES - THE NODE_MODULES FOLDER CONTAINS EVERY INSTALLED DEPENDENCY FOR YOUR PROJECT
+PACKEGE-LOCK.JSON - IT RECODES THE EXACT VERSION OF EVERY INSTALLING DEPENDENCY, INCLUDING ITS SUB-DEPENDENCY AND THEIR VERSIONS
+
+PACKAGE.JSON
+------------------
+- THE PACKEGE.JSON FILE CONTAINS DESCRIPTIVE AND FUNCTIONAL METADATA ABOUT A PROJECT, SUCH AS A NAME VERSION, AND DEPENDENCIES
+
+NPM INIT
+
+REQUIRE VS IMPORT
+------------------------------
+
+import{sum} from "/math.js"
+- we can't selectively load only the pieces we need with require but with import we can selectively load only the pieces we need  which can save memory.
+
+ - Loading is synchronous for 'require' but can be asynchronous for 'import'.
+
+
+LIBRARY                         VS                        
+* A LIBRARY IS A COLLECTION OF PRE-WRITTEN
+ CODE THAT CAN BE USED TO PERFORM SPECIFIC TASK.
+   EG - AXIOS
+
+
+FRAMEWORK
+* A FREAMEWORK IS A SET OF PRE-WRITTEN CODE THAT PROVIDES A STRUCTURE FOR DEVELOPING SOFTWARE APLLICATION
+  EG - EXPRESS
+
+
+EXPRESS
+---------------
+* A NODE.JS WEB APPLICATION FRAMEWORK THAT HELPS US TO MAKE WEB APPLICATION
+* IT IS USED FOR SERVER SIDE PROGRAMMING.
+
+GETTING STARTED WITH EXPRESS
+-----------------------------------
+const express = require("express");
+const app = express();
+
+app.get("/", function(req,res){
+    res.send("this is working");
+    
+});
+app.listen(3000, (req,res) => {
+    console.log("it working fine:");
+    
+});
+
+* PORTS ARE THE LOGICAL ENDPOINTS OF A NETWORK CONNECTION THAT IS USED TO EXCHANGE INFORMATION BETWWEN A WEB SERVER AND A WEB CLIENT.
+
+
+ ROUTING
+ -------------
+ - IT IS PROCESS OF SELECTING A PATH FOR TRAFFIC IN A NETWORK OR BETWEEN OR ACROSS MULTIPLE NETWORKS
+EXAMPLE:-
+pp.get("/apple", function(req,res){
+    res.send({
+        apple : "apple",
+        color : "red",
+
+    });
+
+TEMPLATING
+------------------
+EJS(EMBEDDED JAVASCRIPTE TEMPLATES)
+EJS IS A SIMPLE TEMPLATING LANGUAGE THAT LETS YOU GENERATE HTML MARKUP WITH PLAIN JAVASCRIPTE
+
+
+USING EJS
+--------------
+app.set("view engine","ejs");
+app.get("/",(req,res) =>{
+    res.render("This is home ");
+})
+
+views directory
+------------------------
+const path = require("path");
+app.set("views", path.join(__dirname, "/views"))
+
+INTERPOLATION SYNTAX
+--------------------------
+INTERPOLATION REFERS TO EMBEDDING EXPRESSIONS INTO MARKED UP TEXT.
+
+
+SERVING STATIC FILES
+-------------------------
+app.use(express.static(folder_name));
+EX
+app.use(express.static(path.join(__dirname, "public")));
+
+INCLUDES
+---------------
+<%- include("include/head") %>
+
+GET AND POST REQUEST
+------------------------
+GET
+----
+ * USED TO GET SOME REQUEST
+ * DATA SEND IN QUERY STRINGS (LIMITED STRING DATA & VISIBLE IN URL)
+
+POST
+----
+* USED TO POST SOMTING (FOR CREATING/WRITE/UPDATE)
+DATA SEND VIA REQUEST BODY (ANY TYPE OF DATA)
+
+
+HANDLING POST REQUEST
+------------------------
+* SEND POST REQUEST ROUTE TO GET SOME RESPONCE
+* PARSE POST REQUEST DATA 
+
+app.use(express.urlencoded({extended : true}));
+app.use(express.json());
+
+
+REST 
+---------
+FULL FORM OF RETS : - REPRESENTATIONAL STATE TRANSFER
+
+REST IS AN ARCHITECTURAL STYLE THAT DEFINES A SET OF CONSTRAINTS TO BE USED FOR CREATING WEB SERVICES.
+
+
+CRUD OPERATIONS
+------------------
+GET - RETRIEVES RESOURCES
+POST - SUBMITS NEW DATA TO THE SERVER
+PUT - UPDATE EXISTING DATA
+PATCH - UPDATE EXISTING DATA PARTIALLY
+DELETE - REMOVE DATA
+
+
+Common error HTTP status codes include:
+
+* 400 Bad Request - This means that client-side input fails validation.
+* 401 Unauthorized - This means the user isn't not authorized to access a resource. It usually returns when the user isn't authenticated.
+* 403 Forbidden - This means the user is authenticated, but it's not allowed to access a resource.
+* 404 Not Found - This indicates that a resource is not found.
+* 500 Internal server error - This is a generic server error. It probably shouldn't be thrown explicitly.
+* 502 Bad Gateway - This indicates an invalid response from an upstream server.
+* 503 Service Unavailable - This indicates that something unexpected happened on server side (It can be anything like server overload, some parts of the system failed, etc.).
+
+
+CREATING RESTFULL APIS
+-----------------------
+
+* GET   /POST     TO GET DATA FOR ALL POSTS
+* POST  /POSTS    TO ADD A NEW POST 
+* GET  /POSTS:ID    TO GET ONE POST (USING ID)
+* PATCH  /POSTS:ID    TO UPDATE SPECIFIC POST
+* DELETE  /POSTS:ID    TO DELETE SPECIFIC POST
+
+CREATE ID FOR POSTS
+------------------------
+UUID PACKAGE
+* UNIVERSALLY UNIQUE IDENTIFIER
+  NPM INSTALL UUID
+
+
+Faker
+-------------
+To generate fake data
+userld  --->  username ---->  email ---->   password
+
+//how to used faker in ode js
+EXAMPLE
+
+install this PACKEGE --->  npm install --save-dev @faker-js/faker
+
+const { faker } = require('@faker-js/faker');
+
+let getRandomuser= () => {
+    return {
+      Id: faker.string.uuid(),
+      username: faker.internet.username(), // before version 9.1.0, use userName()
+      email: faker.internet.email(),
+      avatar: faker.image.avatar(),
+      password: faker.internet.password(),
+      
+    };
+  };
+
+  console.log(getRandomuser());
+
+  MySQL2 Package
+  --------------------
+To connect Node with MySQL
+connection.end(); II to close connection
+  
+Using SQL from CLI
+---------------------------
+lusr/locallmysqllbinlmysql -u root -p
+
+Create schema.sql
+source schema.sql // in CLI
+
+// how to access sql in commend line 
+* go to terminal and find the sql correct path then TYPE
+* commend like : - > & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+
+
+MySQL2 Package
+---------------------
+To connect Node with MySQL
+connection.end(); II to close connection;
+
+
+how to connect sql in node and how to insert data all INFORMATION ableble hear.
+
+
+const mysql = require('mysql2');
+const connection = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    database: "delta_app",
+    password: "Sumit_Yadav_303"
+});
+
+
+// Inserting new data;
+let q = "insert into user (id, username , email, password) values ?";
+// let users = [
+//     ["123b","sumit yadavb","sumityadav@gmial.comc","abc123n"],
+//     ["123c","sumit yadavbc","sumityadav@gmial.comcd","abc123nh"],
+//     ["123d","sumit yadavbcbbb","sumityadav@gmibbal.comcd","abc123nhhg"],
+  
+// ];
+
+let user2 = [
+    ["123c","sumit yadac","sumityadav@gmial.comcd","ab"],
+    ["123d","sumit yadavbcbbb","sumityad@l.comcd","ab"],
+  
+];
+
+try{
+    connection.query(q,[user2],(err,result) =>{
+        if(err) throw err;
+        console.log(result);
+       
+    });
+
+} catch (err){
+    console.log(err);
+    
+}
+connection.end();
+
+
+Creating Our Routes
+-------------------------
+GET/user  Fetch & show (userld, username, email) of all users
+
+app.get("/user", (req,res)=>{
+    let q = `select * from user`;
+    try{
+        connection.query(q,(err,users) => {
+            if(err) throw err;
+            res.render("showusers.ejs",{users});
+            
+            
+
+        });
+    } catch (err){
+        console.log(err);
+        res.send("some want wrong:");
+        
+    }
+
+
+
+Creating Our Routes
+---------------------
+GET luser/:idledit  - To get form to edit the username, based on id 
+This form will require a password
+
+PATCH luserl:id  - To edit username, if correct password was entered in form

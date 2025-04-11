@@ -1,0 +1,22 @@
+<%- include("include/head") %>
+<body>
+    <h2>This page belongs to <%= data.name %></h2>
+
+    <p>Follow <%= data.followers %></p>
+    <p>following <%= data.following %></p>
+    <hr>
+    <% for(post of data.posts) { %>
+        <img class="object-cover h-100 bg-zinc-800" src="<%= post.image %>" alt="some images">
+
+        <p>LIkes : <%= post.likes  %> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        COmments = <%= post.comments %></p>
+
+
+    <% } %>   
+        
+
+
+</body>
+</html>
+
+
